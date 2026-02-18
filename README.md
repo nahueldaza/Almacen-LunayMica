@@ -23,10 +23,6 @@ Tu aplicación de pedidos mejorada está lista para usar.
 - **Ordenado por fecha** - Los pedidos más recientes aparecen primero
 - **Diseño profesional** con tabla interactiva
 
-## 🔑 Credenciales de Acceso
-
-**Usuario:** `lunamica`  
-**Contraseña:** `1234`
 
 ⚠️ **IMPORTANTE:** Cambia estas credenciales por motivos de seguridad
 
