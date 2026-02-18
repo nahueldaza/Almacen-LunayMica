@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Almacén Online</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>🛒 Almacén Online Mica&Luna</h1>
+  <p>Escribí tu pedido (ej: 2 arroz, 1 coca, 3 jabones)</p>
+
+  <form action="guardar_pedido.php" method="POST">
+    <textarea name="pedido" placeholder="Escribí acá tu pedido..." required></textarea>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required>
+    <input type="text" name="telefono" placeholder="Teléfono" required>
+
+    <button type="submit" id="btnEnviar">
+    Enviar pedido
+    </button>
+
+  </form>
+
+</div>
+<script>
+const form = document.querySelector("form");
+const btn = document.getElementById("btnEnviar");
+
+form.addEventListener("submit", () => {
+  btn.classList.add("loading");
+  btn.innerText = "Enviando pedido...";
+});
+</script>
+
+</body>
+</html>
