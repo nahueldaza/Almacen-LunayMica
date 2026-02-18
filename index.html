@@ -1,38 +1,82 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Almacén Online</title>
+  <title>Almacén Online - Mica & Luna</title>
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
 <div class="container">
+  <div class="header">
+    <h1>🛒 Almacén Online</h1>
+    <p class="subtitle">Mica & Luna</p>
+  </div>
 
-  <h1>🛒 Almacén Online Mica&Luna</h1>
-  <p>Escribí tu pedido (ej: 2 arroz, 1 coca, 3 jabones)</p>
+  <p class="description">Escribí tu pedido (ej: 2 arroz, 1 coca, 3 jabones)</p>
 
-  <form action="guardar_pedido.php" method="POST">
-    <textarea name="pedido" placeholder="Escribí acá tu pedido..." required></textarea>
+  <form id="formPedido">
+    <div class="form-group">
+      <textarea name="pedido" placeholder="Escribí acá tu pedido..." required></textarea>
+    </div>
 
-    <input type="text" name="nombre" placeholder="Tu nombre" required>
-    <input type="text" name="telefono" placeholder="Teléfono" required>
+    <div class="form-group">
+      <input type="text" name="nombre" placeholder="Tu nombre" required>
+    </div>
 
-    <button type="submit" id="btnEnviar">
-    Enviar pedido
+    <div class="form-group">
+      <input type="text" name="telefono" placeholder="Teléfono (ej: 3624123456)" required>
+    </div>
+
+    <div class="form-group">
+      <input type="text" name="direccion" placeholder="Dirección de entrega" required>
+    </div>
+
+    <button type="submit" id="btnEnviar" class="btn-submit">
+      <span class="btn-text">Enviar pedido</span>
+      <span class="btn-loader">
+        <span class="spinner"></span>
+        Enviando...
+      </span>
     </button>
 
   </form>
 
 </div>
+
 <script>
-const form = document.querySelector("form");
+const form = document.getElementById("formPedido");
 const btn = document.getElementById("btnEnviar");
 
-form.addEventListener("submit", () => {
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  
+  // Mostrar animación
+  btn.disabled = true;
   btn.classList.add("loading");
-  btn.innerText = "Enviando pedido...";
+
+  // Obtener datos del formulario
+  const formData = new FormData(form);
+  const pedido = {
+    id: Date.now(),
+    nombre: formData.get('nombre'),
+    telefono: formData.get('telefono'),
+    direccion: formData.get('direccion'),
+    pedido: formData.get('pedido'),
+    fecha: new Date().toLocaleString('es-AR')
+  };
+
+  // Simular espera de 1.5 segundos
+  await new Promise(resolve => setTimeout(resolve, 1500));
+
+  // Guardar en localStorage
+  let pedidos = JSON.parse(localStorage.getItem('pedidos') || '[]');
+  pedidos.push(pedido);
+  localStorage.setItem('pedidos', JSON.stringify(pedidos));
+
+  // Redirigir a página de confirmación
+  window.location.href = 'confirmacion.html';
 });
 </script>
 

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Pedidos - Administrador</title>
+  <style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* LOGIN */
+.login-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.login-box {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideInDown 0.5s ease-out;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.login-title {
+  font-size: 24px;
+  color: #2d3748;
+  margin: 0;
+  font-weight: 600;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: #718096;
+  margin: 8px 0 0 0;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+input::placeholder {
+  color: #a0aec0;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+.error {
+  background-color: #fed7d7;
+  color: #c53030;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 14px;
+  border-left: 4px solid #c53030;
+}
+
+.back-link {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.back-link a {
+  color: #667eea;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* ADMIN PANEL */
+.admin-container {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  padding: 20px;
+  display: none;
+}
+
+.admin-container.logged {
+  display: block;
+}
+
+.admin-max-width {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.admin-title {
+  font-size: 32px;
+  color: #2d3748;
+  margin: 0;
+}
+
+.logout-btn {
+  background: #ff6b6b;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.logout-btn:hover {
+  background: #ff5252;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(255, 107, 107, 0.3);
+}
+
+.table-wrapper {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 12px;
+}
+
+td {
+  padding: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: #f7fafc;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td:nth-child(1) {
+  font-weight: 600;
+  color: #667eea;
+  width: 60px;
+}
+
+td:nth-child(5) {
+  max-width: 300px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+  color: #4a5568;
+}
+
+.no-pedidos {
+  text-align: center;
+  padding: 60px 20px;
+  color: #718096;
+}
+
+.no-pedidos-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.no-pedidos-text {
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .admin-title {
+    font-size: 24px;
+  }
+
+  table {
+    font-size: 13px;
+  }
+
+  th, td {
+    padding: 12px;
+  }
+
+  .admin-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .logout-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginWindow" class="login-container">
+  <div class="login-box">
+    <div class="login-header">
+      <div class="login-icon">🔐</div>
+      <h1 class="login-title">Administrador</h1>
+      <p class="login-subtitle">Almacén Mica & Luna</p>
+    </div>
+
+    <div id="errorMsg" class="error" style="display: none;"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <input type="text" id="usuario" placeholder="Nombre de usuario" required autofocus>
+      </div>
+      <div class="form-group">
+        <input type="password" id="clave" placeholder="Contraseña" required>
+      </div>
+      <button type="submit" class="login-btn">Ingresar</button>
+    </form>
+
+    <div class="back-link">
+      <a href="index.html">Volver a tienda</a>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminWindow" class="admin-container">
+  <div class="admin-max-width">
+    <div class="admin-header">
+      <h1 class="admin-title">📦 Pedidos Recibidos</h1>
+      <button class="logout-btn" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+
+    <div class="table-wrapper">
+      <div id="tablaPedidos"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Credenciales de admin
+const ADMIN_USER = "lunamica";
+const ADMIN_PASS = "1234";
+
+// Elementos
+const loginWindow = document.getElementById('loginWindow');
+const adminWindow = document.getElementById('adminWindow');
+const loginForm = document.getElementById('loginForm');
+const errorMsg = document.getElementById('errorMsg');
+
+// Verificar si ya está logueado
+window.addEventListener('load', () => {
+  if (sessionStorage.getItem('adminLogged') === 'true') {
+    mostrarPanel();
+  }
+});
+
+// Enviar login
+loginForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  
+  const usuario = document.getElementById('usuario').value;
+  const clave = document.getElementById('clave').value;
+  
+  if (usuario === ADMIN_USER && clave === ADMIN_PASS) {
+    sessionStorage.setItem('adminLogged', 'true');
+    mostrarPanel();
+    errorMsg.style.display = 'none';
+  } else {
+    errorMsg.textContent = 'Usuario o clave incorrectos';
+    errorMsg.style.display = 'block';
+  }
+});
+
+function mostrarPanel() {
+  loginWindow.style.display = 'none';
+  adminWindow.classList.add('logged');
+  cargarPedidos();
+}
+
+function cerrarSesion() {
+  sessionStorage.removeItem('adminLogged');
+  loginWindow.style.display = 'flex';
+  adminWindow.classList.remove('logged');
+  document.getElementById('usuario').value = '';
+  document.getElementById('clave').value = '';
+}
+
+function cargarPedidos() {
+  const pedidos = JSON.parse(localStorage.getItem('pedidos') || '[]');
+  const tabla = document.getElementById('tablaPedidos');
+  
+  if (pedidos.length === 0) {
+    tabla.innerHTML = `
+      <div class="no-pedidos">
+        <div class="no-pedidos-icon">📭</div>
+        <p class="no-pedidos-text">No hay pedidos registrados aún</p>
+      </div>
+    `;
+    return;
+  }
+
+  let html = `
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Teléfono</th>
+          <th>Dirección</th>
+          <th>Pedido</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  // Mostrar pedidos en orden inverso (más recientes primero)
+  [...pedidos].reverse().forEach(pedido => {
+    html += `
+      <tr>
+        <td>${pedido.id}</td>
+        <td>${htmlEscape(pedido.nombre)}</td>
+        <td>${htmlEscape(pedido.telefono)}</td>
+        <td>${htmlEscape(pedido.direccion)}</td>
+        <td>${htmlEscape(pedido.pedido)}</td>
+        <td>${pedido.fecha}</td>
+      </tr>
+    `;
+  });
+
+  html += `
+      </tbody>
+    </table>
+  `;
+
+  tabla.innerHTML = html;
+}
+
+// Función para escapar HTML
+function htmlEscape(text) {
+  const map = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+  return text.replace(/[&<>"']/g, m => map[m]);
+}
+
+// Recargar tabla cada 2 segundos
+setInterval(() => {
+  if (adminWindow.classList.contains('logged')) {
+    cargarPedidos();
+  }
+}, 2000);
+</script>
+
+</body>
+</html>
