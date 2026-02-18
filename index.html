@@ -45,7 +45,26 @@
 
 </div>
 
-<script>
+<!-- Firebase -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+// 🔥 TU FIREBASE CONFIG AQUI - Reemplaza con tus datos
+const firebaseConfig = {
+  apiKey: "AIzaSyBGUyQtKvrkly9TnEttdSM40GTCvIULBzI",
+  authDomain: "almacen-lunaymica.firebaseapp.com",
+  projectId: "almacen-lunaymica",
+  storageBucket: "almacen-lunaymica.firebasestorage.app",
+  messagingSenderId: "355038412498",
+  appId: "1:355038412498:web:09cf545ea16f4daeecf70b"
+};
+
+// Inicializar Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Elementos
 const form = document.getElementById("formPedido");
 const btn = document.getElementById("btnEnviar");
 
@@ -56,27 +75,31 @@ form.addEventListener("submit", async (e) => {
   btn.disabled = true;
   btn.classList.add("loading");
 
-  // Obtener datos del formulario
-  const formData = new FormData(form);
-  const pedido = {
-    id: Date.now(),
-    nombre: formData.get('nombre'),
-    telefono: formData.get('telefono'),
-    direccion: formData.get('direccion'),
-    pedido: formData.get('pedido'),
-    fecha: new Date().toLocaleString('es-AR')
-  };
+  try {
+    // Obtener datos del formulario
+    const formData = new FormData(form);
+    const pedido = {
+      nombre: formData.get('nombre'),
+      telefono: formData.get('telefono'),
+      direccion: formData.get('direccion'),
+      pedido: formData.get('pedido'),
+      fecha: serverTimestamp()
+    };
 
-  // Simular espera de 1.5 segundos
-  await new Promise(resolve => setTimeout(resolve, 1500));
+    // Guardar en Firebase
+    await addDoc(collection(db, "pedidos"), pedido);
 
-  // Guardar en localStorage
-  let pedidos = JSON.parse(localStorage.getItem('pedidos') || '[]');
-  pedidos.push(pedido);
-  localStorage.setItem('pedidos', JSON.stringify(pedidos));
+    // Redirigir a página de confirmación después de 1.5 segundos
+    setTimeout(() => {
+      window.location.href = 'confirmacion.html';
+    }, 1500);
 
-  // Redirigir a página de confirmación
-  window.location.href = 'confirmacion.html';
+  } catch (error) {
+    console.error("Error:", error);
+    alert("Error al enviar el pedido. Intenta nuevamente.");
+    btn.disabled = false;
+    btn.classList.remove("loading");
+  }
 });
 </script>
 
